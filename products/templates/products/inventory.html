@@ -1,0 +1,22 @@
+<h1>📦 Inventaire du Progiciel</h1>
+
+<div style="display: flex; gap: 20px; flex-wrap: wrap;">
+    {% for p in products %}
+    <div style="border: 1px solid #ccc; padding: 15px; border-radius: 8px; width: 250px;">
+        {% if p.photo_front %}
+            <img src="{{ p.photo_front.url }}" style="width: 100%; height: 200px; object-fit: cover;">
+        {% else %}
+            <div style="height: 200px; background: #eee; display: flex; align-items: center; justify-content: center;">Pas de photo</div>
+        {% endif %}
+
+        <h3>{{ p.name }}</h3>
+        <p><strong>Catégorie:</strong> {{ p.category.name }}</p>
+        <p><strong>Taille:</strong> {{ p.size }}</p>
+        <p><strong>Stock:</strong> {{ p.quantity }} pcs</p>
+        <p><strong>Prix Vente:</strong> {{ p.selling_price }}€</p>
+        <p><strong>Fabic:</strong> {{ p.fabic }}</p>
+    </div>
+    {% empty %}
+    <p>Aucun produit en stock pour le moment.</p>
+    {% endfor %}
+</div>

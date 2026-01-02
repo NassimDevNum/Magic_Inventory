@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'authentication',
+    'products',
 ]
 
 MIDDLEWARE = [
@@ -121,3 +122,6 @@ STATIC_URL = 'static/'
 AUTH_USER_MODEL = 'authentication.CustomUser'
 LOGIN_REDIRECT_URL = 'dashboard'  # On va créer cette page juste après
 LOGOUT_REDIRECT_URL = 'login'     # Où aller quand on se déconnecte
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
